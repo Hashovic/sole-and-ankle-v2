@@ -21,17 +21,28 @@ const Header = () => {
           <NavLink href="/kids">Kids</NavLink>
           <NavLink href="/collections">Collections</NavLink>
         </Nav>
+		<div></div>
       </MainHeader>
     </header>
   );
 };
 
 const MainHeader = styled.div`
-  padding: 0 32px;
-  border-bottom: 1px solid ${COLORS.gray[300]};
+	padding: 21px 32px 23px;
+	border-bottom: 1px solid ${COLORS.gray[300]};
+	display: flex;
+	justify-content: space-between;
+	align-items: baseline;
+	& > * {
+		flex: 1;
+	}
 `;
 
-const Nav = styled.nav``;
+const Nav = styled.nav`
+	display: flex;
+	justify-content: space-between;
+	gap: 48px;
+`;
 
 const NavLink = styled.a`
   font-size: 1.125rem;

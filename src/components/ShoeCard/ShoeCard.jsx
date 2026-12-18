@@ -29,7 +29,28 @@ const ShoeCard = ({
     ? 'on-sale'
     : isNewShoe(releaseDate)
       ? 'new-release'
-      : 'default'
+      : 'default';
+
+
+	let variantText = '';
+	let variantColor = null;
+	let variantDisabled = true;
+
+	if(variant === 'on-sale'){
+		variantText = 'Sale';
+		variantColor = COLORS.primary;
+		variantDisabled = false;
+	}
+	else if(variant === 'new-release'){
+		variantText = 'Just Released!';
+		variantColor = COLORS.secondary;
+		variantDisabled = false;
+	}
+	else{
+		variantText = '';
+		variantColor = COLORS.black;
+	}
+
 
   return (
     <Link href={`/shoe/${slug}`}>
@@ -40,31 +61,60 @@ const ShoeCard = ({
         <Spacer size={12} />
         <Row>
           <Name>{name}</Name>
-          <Price>{formatPrice(price)}</Price>
+          <Price isSale={variant ==='on-sale'}>{formatPrice(price)}</Price>
         </Row>
         <Row>
           <ColorInfo>{pluralize('Color', numOfColors)}</ColorInfo>
+		  <SalePrice isSale={variant ==='on-sale'}>${ salePrice }</SalePrice>
         </Row>
+		<Variant variantColor={variantColor} variantDisabled={variantDisabled}>{ variantText }</Variant>
       </Wrapper>
     </Link>
   );
 };
 
+const Variant = styled.div`
+	display: ${p => p.variantDisabled ? 'none': 'block'};
+	position: absolute;
+	top: 12px;
+	right: -4px;
+	background-color: ${p => p.variantColor};
+	color: ${COLORS.white};
+	padding: 8px;
+	border-radius: 2px;
+	font-weight: 700;
+	font-size: 0.875rem;
+`;
+
 const Link = styled.a`
   text-decoration: none;
   color: inherit;
+  flex: 1 1 340px;
 `;
 
-const Wrapper = styled.article``;
+const SalePrice = styled.span`
+	display: ${p => !p.isSale && 'none'};
+  	font-weight: ${WEIGHTS.medium};
+  	color: ${COLORS.primary};
+`;
+
+const Wrapper = styled.article`
+	position: relative;
+`;
 
 const ImageWrapper = styled.div`
   position: relative;
 `;
 
-const Image = styled.img``;
+const Image = styled.img`
+	display: block;
+	width: 100%;
+`;
 
 const Row = styled.div`
   font-size: 1rem;
+	display: flex;
+	justify-content: space-between;
 `;
 
 const Name = styled.h3`
@@ -72,15 +122,14 @@ const Name = styled.h3`
   color: ${COLORS.gray[900]};
 `;
 
-const Price = styled.span``;
+const Price = styled.span`
+	text-decoration: ${p => p.isSale && 'line-through'};
+	color: ${p => p.isSale && COLORS.gray[700]};
+`;
 
 const ColorInfo = styled.p`
   color: ${COLORS.gray[700]};
 `;
 
-const SalePrice = styled.span`
-  font-weight: ${WEIGHTS.medium};
-  color: ${COLORS.primary};
-`;
 
 export default ShoeCard;
