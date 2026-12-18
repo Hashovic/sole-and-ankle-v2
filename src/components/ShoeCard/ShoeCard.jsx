@@ -65,7 +65,7 @@ const ShoeCard = ({
         </Row>
         <Row>
           <ColorInfo>{pluralize('Color', numOfColors)}</ColorInfo>
-		  <SalePrice isSale={variant ==='on-sale'}>${ salePrice }</SalePrice>
+		  <SalePrice isSale={variant ==='on-sale'}>{ formatPrice(salePrice) }</SalePrice>
         </Row>
 		<Variant variantColor={variantColor} variantDisabled={variantDisabled}>{ variantText }</Variant>
       </Wrapper>
@@ -109,6 +109,7 @@ const ImageWrapper = styled.div`
 const Image = styled.img`
 	display: block;
 	width: 100%;
+	border-radius: 16px 16px 4px 4px;
 `;
 
 const Row = styled.div`
